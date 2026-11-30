@@ -110,4 +110,12 @@ return [
         'siteKey' => '',
         'secretKey' => '',
     ],
+
+    /*
+     * Google Analytics 4 measurement ID (G-XXXXXXXXXX). Set on production only
+     * so local visits are not tracked.
+     */
+    'GoogleAnalytics' => [
+        'measurementId' => '',
+    ],
 ];

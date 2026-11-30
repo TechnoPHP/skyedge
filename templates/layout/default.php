@@ -2,12 +2,24 @@
 /**
  * @var \App\View\AppView $this
  */
+use Cake\Core\Configure;
 
 $this->assign('title', 'Sky Edge Travel & Visa Services');
+$gaMeasurementId = (string)Configure::read('GoogleAnalytics.measurementId');
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<?php if ($gaMeasurementId !== '') : ?>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=<?= h(rawurlencode($gaMeasurementId)) ?>"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', <?= json_encode($gaMeasurementId) ?>);
+    </script>
+<?php endif; ?>
     <?= $this->Html->charset() ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Professional travel, visa, immigration, passport and holiday package services.">

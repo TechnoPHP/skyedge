@@ -280,6 +280,14 @@ return [
     ],
 
     /*
+     * Google Analytics 4. Set measurementId (G-XXXXXXXXXX) in app_local.php on
+     * production only; the tracking tag is not output while it is empty.
+     */
+    'GoogleAnalytics' => [
+        'measurementId' => '',
+    ],
+
+    /*
      * Connection information used by the ORM to connect
      * to your application's datastores.
      *
